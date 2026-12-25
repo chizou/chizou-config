@@ -5,7 +5,39 @@
     state: started
   loop:
     - cron
-    - ssh
+
+- name: Enable OpenSSH server
+  ansible.builtin.systemd:
+    name: ssh.service
+    enabled: true
+    state: started
+  when: enable_ssh_server | bool
+
+- name: Disable OpenSSH server by default
+  when: not enable_ssh_server | bool
+  block:
+    - name: Find installed OpenSSH systemd units
+      ansible.builtin.command:
+        argv:
+          - systemctl
+          - --root=/
+          - list-unit-files
+          - --no-legend
+          - --no-pager
+          - --type=service,socket
+      register: ssh_unit_files
+      changed_when: false
+      check_mode: false
+
+    - name: Stop and disable installed OpenSSH units
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        enabled: false
+        state: stopped
+      loop:
+        - ssh.socket
+        - ssh.service
+      when: item in (ssh_unit_files.stdout_lines | map('split') | map('first') | list)
 
 - name: Enable Docker services
   ansible.builtin.systemd:

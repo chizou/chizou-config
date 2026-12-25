@@ -25,13 +25,15 @@
       - gh
       - git
       - gnupg2
+      - gpg-agent
       - jq
       - libnss3-tools
       - libusb-1.0-0
       - ncdu
       - net-tools
       - nmap
-      - openssh-server
+      - openssh-client
+      - pinentry-curses
       - pipx
       - plocate
       - python3
@@ -46,6 +48,12 @@
       - unzip
       - vim
       - whois
+
+- name: Install optional OpenSSH server
+  ansible.builtin.apt:
+    name: openssh-server
+    state: present
+  when: enable_ssh_server | bool
 
 - name: Add Deadsnakes PPA for the optional legacy Python
   ansible.builtin.apt_repository:

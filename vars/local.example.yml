@@ -13,3 +13,6 @@ authorized_keys_file: "{{ playbook_dir }}/local/authorized_keys"
 
 # Explicit opt-in. The default is false.
 enable_passwordless_sudo: false
+
+# Set to true to install and enable the OpenSSH server.
+enable_ssh_server: false

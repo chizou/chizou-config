@@ -44,6 +44,20 @@
     creates: "{{ user_home }}/.local/bin/agent"
   when: install_cursor_cli | bool
 
+- name: Install Google Antigravity CLI
+  become: true
+  become_user: "{{ username }}"
+  ansible.builtin.shell: |
+    set -o pipefail
+    curl --fail --silent --show-error --location \
+      {{ antigravity_cli_install_url | quote }} | bash
+  args:
+    executable: /bin/bash
+    creates: "{{ user_home }}/.local/bin/agy"
+  environment:
+    HOME: "{{ user_home }}"
+  when: install_antigravity_cli | bool
+
 - name: Verify Codex CLI
   become: true
   become_user: "{{ username }}"
@@ -78,3 +92,15 @@
       - --version
   changed_when: false
   when: install_cursor_cli | bool
+
+- name: Verify Google Antigravity CLI
+  become: true
+  become_user: "{{ username }}"
+  ansible.builtin.command:
+    argv:
+      - "{{ user_home }}/.local/bin/agy"
+      - --version
+  environment:
+    HOME: "{{ user_home }}"
+  changed_when: false
+  when: install_antigravity_cli | bool

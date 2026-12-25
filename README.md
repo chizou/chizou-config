@@ -59,6 +59,10 @@ this repository with a specific identity.
 Passwordless sudo is disabled by default. Enable it only by setting
 `enable_passwordless_sudo: true` in `vars/local.yml`.
 
+The OpenSSH client is installed by default. Set `enable_ssh_server: true` in
+`vars/local.yml` to install and enable the server. With the default setting, the
+playbook stops and disables any existing SSH service and activation socket.
+
 ## Defaults
 
 - Node.js 24 through NVM
@@ -66,6 +70,8 @@ Passwordless sudo is disabled by default. Enable it only by setting
 - Python command-line tools isolated with `uv`
 - Codex CLI through NVM-managed npm
 - Cursor CLI through its official Linux/WSL installer
+- Google Antigravity CLI (`agy`) through its official Linux installer
+- GnuPG, its signing agent, and terminal pinentry
 - Public DoD CA certificates installed into the system trust store
 - Optional Python 3.10 through Deadsnakes
 - No CUDA or Anaconda installation
