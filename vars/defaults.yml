@@ -19,8 +19,9 @@ install_codex_cli: true
 codex_cli_version: "latest"
 install_opencode_cli: true
 opencode_cli_version: "latest"
-install_cursor_cli: true
-cursor_cli_install_url: "https://cursor.com/install"
+# Honor existing Cursor opt-outs unless install_grok_cli is set explicitly.
+install_grok_cli: "{{ install_cursor_cli | default(true) }}"
+grok_cli_install_url: "https://x.ai/cli/unified/install.sh"
 install_antigravity_cli: true
 antigravity_cli_install_url: "https://antigravity.google/cli/install.sh"
 install_dod_ca_certificates: true

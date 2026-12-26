@@ -46,6 +46,9 @@ To configure without the interactive primer, copy `vars/local.example.yml` to
 `vars/local.yml`, edit it, and optionally place public SSH keys in
 `local/authorized_keys`.
 
+After provisioning, Git uses SSH for `https://github.com/` remotes, including
+existing clones. Add your SSH public key to GitHub to use those remotes.
+
 ## Public-repository safety
 
 Never commit `vars/local.yml`, `vars/private.yml`, `local/`, private keys, credentials, `.env` files,
@@ -69,7 +72,7 @@ playbook stops and disables any existing SSH service and activation socket.
 - Docker Engine and Compose/Buildx plugins
 - Python command-line tools isolated with `uv`
 - Codex CLI through NVM-managed npm
-- Cursor CLI through its official Linux/WSL installer
+- Grok Build CLI (`grok`, formerly Cursor CLI) through its official unified installer
 - Google Antigravity CLI (`agy`) through its official Linux installer
 - GnuPG, its signing agent, and terminal pinentry
 - Public DoD CA certificates installed into the system trust store

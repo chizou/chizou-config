@@ -22,7 +22,7 @@
     set -o pipefail
     source "{{ user_home }}/.nvm/nvm.sh"
     nvm use "{{ node_version }}" >/dev/null
-    npm install --global "opencode-ai@{{ opencode_cli_version }}"
+    npm install --global {{ ('@opencode/cli@' ~ opencode_cli_version) | quote }}
   args:
     executable: /bin/bash
   register: opencode_cli_install
@@ -32,17 +32,19 @@
     'removed' in opencode_cli_install.stdout
   when: install_opencode_cli | bool
 
-- name: Install Cursor CLI
+- name: Install Grok Build CLI
   become: true
   become_user: "{{ username }}"
   ansible.builtin.shell: |
     set -o pipefail
     curl --fail --silent --show-error --location \
-      "{{ cursor_cli_install_url }}" | bash
+      {{ grok_cli_install_url | quote }} | bash
   args:
     executable: /bin/bash
-    creates: "{{ user_home }}/.local/bin/agent"
-  when: install_cursor_cli | bool
+    creates: "{{ user_home }}/.local/bin/grok"
+  environment:
+    HOME: "{{ user_home }}"
+  when: install_grok_cli | bool
 
 - name: Install Google Antigravity CLI
   become: true
@@ -83,15 +85,17 @@
   changed_when: false
   when: install_opencode_cli | bool
 
-- name: Verify Cursor CLI
+- name: Verify Grok Build CLI
   become: true
   become_user: "{{ username }}"
   ansible.builtin.command:
     argv:
-      - "{{ user_home }}/.local/bin/agent"
+      - "{{ user_home }}/.local/bin/grok"
       - --version
+  environment:
+    HOME: "{{ user_home }}"
   changed_when: false
-  when: install_cursor_cli | bool
+  when: install_grok_cli | bool
 
 - name: Verify Google Antigravity CLI
   become: true
